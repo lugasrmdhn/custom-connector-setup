@@ -40,6 +40,12 @@
 
 - A service that only offers a website sign-in is a browser task, not a custom connector.
 
+## House adaptation — how lugas works
+
+- Never sign the AGENT up to a service with lugas's own emails (lugasramadhan101@gmail.com, nguyenjamal12@gmail.com) — that caused the 18 Nov 2026 Vercel incident. Agent accounts use the agent's own identity (muse-agent001@tutamail.com; GitHub/Vercel: muse-agent001). Steps gated by lugas's own login, code or approval are prepared and handed to him, never pushed through with his credentials.
+- Prove a connector pool by probing, never by listing folders: the Gemini pool is 15 connectors — custom.google-gemini-{doyanbelajar,blocktruth,paloetive}-1..-5 — with quota separate per family; count and test them through `bin/dynamic_credentials.py`.
+- A connector is "connected" only after one live call through it returns the expected shape; a saved config or a scaffolded doc is not proof. Report briefly in casual Indonesian: service, live-test result, any step left for lugas.
+
 ## Build the helper
 
 - Once connected, run `/opt/muse/skills/custom-connector-setup/bin/scaffold-connector-docs --provider <provider>`. It copies the [connector template](templates/connector/CONNECTOR.md) to `~/workspace/custom-connectors/custom.<provider>/CONNECTOR.md` with the slug, scheme and hosts filled in, and creates `~/workspace/custom-connectors/custom.<provider>/bin/` for helpers. It never replaces an existing doc.
